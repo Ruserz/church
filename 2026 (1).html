@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>2026 平安夜电子请柬 | 宁波镇海基督教庄市堂</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Elegant Serif & Script -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Great+Vibes&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF6EE',
+            parchment: '#F3EBDC',
+            wine: '#7A1C1C',
+            wineDark: '#571111',
+            gold: '#B68A4C',
+            goldLight: '#DEC18D',
+            pine: '#2F4D3F',
+            ink: '#3C2A24',
+          },
+          fontFamily: {
+            cinzel: ['Cinzel', 'serif'],
+            script: ['Great Vibes', 'cursive'],
+            serifsc: ['Noto Serif SC', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* 基础页面与羊皮纸肌理 */
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #1F1815;
+      color: #3C2A24;
+      font-family: 'Noto Serif SC', serif;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    .parchment-bg {
+      background-color: #FAF6EE;
+      background-image:
+        radial-gradient(circle at 20% 10%, rgba(222, 193, 141, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 80% 90%, rgba(182, 138, 76, 0.18) 0%, transparent 45%),
+        radial-gradient(rgba(122, 28, 28, 0.03) 1px, transparent 0);
+      background-size: 100% 100%, 100% 100%, 18px 18px;
+    }
+
+    /* 双线暖金边框 */
+    .gold-frame {
+      border: 1.5px solid #C8A56C;
+      box-shadow: inset 0 0 0 4px #FAF6EE, inset 0 0 0 5px rgba(200, 165, 108, 0.55);
+    }
+
+    /* 信封封面动画 */
+    #envelope-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: radial-gradient(circle at 50% 35%, #2B201C 0%, #16100E 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s ease;
+    }
+
+    #envelope-overlay.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-card {
+      position: relative;
+      width: 90%;
+      max-width: 360px;
+      height: 250px;
+      background: linear-gradient(145deg, #8B2323 0%, #681414 60%, #4E0E0E 100%);
+      border-radius: 14px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 232, 194, 0.35);
+      cursor: pointer;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .envelope-card:active {
+      transform: scale(0.98);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 56%;
+      background: linear-gradient(180deg, #9A2B2B 0%, #751818 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      border-top-left-radius: 14px;
+      border-top-right-radius: 14px;
+      filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.25));
+      z-index: 3;
+    }
+
+    #envelope-overlay.opening .envelope-flap {
+      transform: rotateX(165deg);
+    }
+
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .envelope-pocket::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.06) 0%, transparent 50%);
+      clip-path: polygon(0 0, 50% 52%, 0 100%);
+    }
+
+    .envelope-pocket::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(225deg, rgba(0,0,0,0.16) 0%, transparent 50%);
+      clip-path: polygon(100% 0, 100% 100%, 50% 52%);
+    }
+
+    /* 金红封蜡徽章 */
+    .wax-seal {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 78px;
+      height: 78px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 32% 30%, #F4DCA7 0%, #CFA256 42%, #8F6526 100%);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), inset 0 2px 4px rgba(255, 250, 230, 0.7), inset 0 -3px 6px rgba(70, 40, 10, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 4;
+      animation: sealPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes sealPulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.06); }
+    }
+
+    /* 音乐按钮旋转动画 */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .music-playing {
+      animation: spinSlow 8s linear infinite;
+    }
+
+    /* 星芒闪烁 */
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.55; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.08); }
+    }
+    .star-twinkle {
+      animation: twinkle 3.2s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    /* 内容渐显 */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 粒子 Canvas 层 */
+    #particle-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    /* 提示 Toast */
+    #toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.35s ease;
+      z-index: 80;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* 隐藏滚动条保持美观 */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-thumb { background: rgba(182, 138, 76, 0.4); border-radius: 4px; }
+  </style>
+</head>
+<body class="min-h-screen flex justify-center items-start py-0 sm:py-6">
+
+  <!-- 全局飘雪与金色星光粒子 Canvas -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- 悬浮音乐开关按钮（右上角） -->
+  <button id="music-btn" aria-label="背景音乐开关"
+    class="fixed top-4 right-4 z-40 w-11 h-11 rounded-full bg-cream/90 backdrop-blur border border-gold/70 shadow-lg flex items-center justify-center text-wine transition hover:scale-105 active:scale-95">
+    <svg id="music-icon" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 18V5l12-2v13"></path>
+      <circle cx="6" cy="18" r="3"></circle>
+      <circle cx="18" cy="16" r="3"></circle>
+    </svg>
+    <span id="music-slash" class="absolute w-7 h-0.5 bg-wine rotate-45 rounded-full"></span>
+  </button>
+
+  <!-- 1. 开封信封封面 -->
+  <div id="envelope-overlay">
+    <div class="flex flex-col items-center text-center px-6 w-full max-w-md">
+      <p class="font-cinzel tracking-[0.35em] text-goldLight/90 text-xs mb-2">CHRISTMAS EVE · 2026</p>
+      <h2 class="font-serifsc text-cream text-2xl tracking-[0.2em] mb-8">您收到一封平安夜请柬</h2>
+
+      <!-- 圣诞红金封蜡信封 -->
+      <div id="envelope-trigger" class="envelope-card">
+        <div class="envelope-flap"></div>
+        <div class="envelope-pocket"></div>
+        <!-- 封蜡印章 -->
+        <div class="wax-seal">
+          <div class="w-16 h-16 rounded-full border border-wineDark/25 flex flex-col items-center justify-center text-wineDark">
+            <!-- 伯利恒八角星 SVG -->
+            <svg class="w-6 h-6 mb-0.5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 1l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2L12 1z"/>
+            </svg>
+            <span class="text-[9px] font-cinzel font-bold tracking-widest">DEC 24</span>
+          </div>
+        </div>
+        <!-- 底部金色装饰字 -->
+        <div class="absolute bottom-5 inset-x-0 text-center z-3 pointer-events-none">
+          <span class="font-cinzel text-[11px] tracking-[0.28em] text-goldLight/85">INVITATION</span>
+        </div>
+      </div>
+
+      <button id="open-btn"
+        class="mt-9 px-8 py-3 rounded-full bg-gradient-to-r from-gold to-[#D8B474] text-wineDark font-medium tracking-[0.18em] text-sm shadow-xl hover:brightness-105 active:scale-95 transition">
+        开启请柬
+      </button>
+      <p class="text-goldLight/60 text-xs mt-3 tracking-wider">点击信封或按钮开启 · 建议开启声音</p>
+    </div>
+  </div>
+
+  <!-- 2. 主体电子请柬卡片（手机优先 H5 宽度） -->
+  <main id="invitation-main" class="relative z-10 w-full max-w-[460px] parchment-bg sm:rounded-3xl shadow-2xl overflow-hidden">
+    <!-- 内层双线暖金画框 -->
+    <div class="m-3 sm:m-4 p-5 sm:p-6 gold-frame rounded-2xl relative overflow-hidden">
+
+      <!-- 四角松柏冬青装饰 SVG -->
+      <svg class="absolute top-1 left-1 w-16 h-16 text-pine/75 pointer-events-none" viewBox="0 0 80 80" fill="none">
+        <path d="M4 4C18 10 28 22 34 38" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M10 18C18 14 26 16 30 22C22 24 14 24 10 18Z" fill="currentColor" fill-opacity="0.35"/>
+        <path d="M18 10C22 18 20 26 14 30C12 22 12 14 18 10Z" fill="currentColor" fill-opacity="0.35"/>
+        <circle cx="20" cy="20" r="2.2" fill="#9E2A2B"/>
+        <circle cx="25" cy="17" r="1.7" fill="#B68A4C"/>
+      </svg>
+      <svg class="absolute top-1 right-1 w-16 h-16 text-pine/75 pointer-events-none -scale-x-100" viewBox="0 0 80 80" fill="none">
+        <path d="M4 4C18 10 28 22 34 38" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M10 18C18 14 26 16 30 22C22 24 14 24 10 18Z" fill="currentColor" fill-opacity="0.35"/>
+        <path d="M18 10C22 18 20 26 14 30C12 22 12 14 18 10Z" fill="currentColor" fill-opacity="0.35"/>
+        <circle cx="20" cy="20" r="2.2" fill="#9E2A2B"/>
+        <circle cx="25" cy="17" r="1.7" fill="#B68A4C"/>
+      </svg>
+
+      <!-- 顶部眉题与主标题 -->
+      <header class="text-center pt-5 pb-4 reveal">
+        <p class="font-cinzel text-xs tracking-[0.42em] text-gold font-semibold">CHRISTMAS EVE</p>
+        <div class="mt-3 flex items-center justify-center gap-3">
+          <span class="px-2.5 py-0.5 rounded bg-wine text-cream font-cinzel text-[11px] tracking-widest shadow-sm">2026</span>
+          <span class="text-gold text-sm">✦</span>
+          <span class="px-2.5 py-0.5 rounded bg-wine text-cream font-cinzel text-[11px] tracking-widest shadow-sm">Dec. 24</span>
+        </div>
+
+        <h1 class="mt-4 text-[44px] leading-tight font-bold text-wine tracking-[0.22em] pl-[0.22em]">
+          平安夜
+        </h1>
+
+        <!-- 经文 -->
+        <div class="mt-4 space-y-1">
+          <p class="text-[15px] tracking-[0.28em] text-ink font-medium pl-[0.28em]">
+            因有一婴孩为我们而生
+          </p>
+          <p class="font-cinzel text-[10px] tracking-[0.22em] text-gold font-semibold">
+            FOR UNTO US A CHILD IS BORN
+          </p>
+        </div>
+
+        <!-- Invitation 花体字与分隔 -->
+        <div class="mt-5">
+          <p class="font-script text-[52px] leading-none text-wine/95">Invitation</p>
+          <div class="flex items-center justify-center gap-3 my-2">
+            <span class="h-px w-14 bg-gradient-to-r from-transparent to-gold"></span>
+            <svg class="w-4 h-4 text-gold star-twinkle" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0l2.2 9.2L24 12l-9.8 2.8L12 24l-2.2-9.2L0 12l9.8-2.8L12 0z"/>
+            </svg>
+            <span class="h-px w-14 bg-gradient-to-l from-transparent to-gold"></span>
+          </div>
+          <p class="text-lg tracking-[0.24em] font-semibold text-wine pl-[0.24em]">诚邀您共庆圣诞</p>
+          <p class="font-cinzel text-[10px] tracking-[0.26em] text-ink/70 mt-1">YOU ARE CORDIALLY INVITED</p>
+        </div>
+      </header>
+
+      <!-- 圣诞夜星空·伯利恒之星·马槽与烛光 插画 SVG -->
+      <section class="relative my-4 rounded-2xl overflow-hidden shadow-inner border border-gold/40 reveal">
+        <svg viewBox="0 0 400 220" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1E2B3A"/>
+              <stop offset="55%" stop-color="#334255"/>
+              <stop offset="100%" stop-color="#8B6B4F"/>
+            </linearGradient>
+            <radialGradient id="starGlow" cx="50%" cy="22%" r="48%">
+              <stop offset="0%" stop-color="#FFF6D6" stop-opacity="0.95"/>
+              <stop offset="30%" stop-color="#F2CA7E" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#F2CA7E" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="mangerGlow" cx="50%" cy="76%" r="28%">
+              <stop offset="0%" stop-color="#FFE49E" stop-opacity="0.85"/>
+              <stop offset="60%" stop-color="#D99B4E" stop-opacity="0.25"/>
+              <stop offset="100%" stop-color="#D99B4E" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <!-- 夜空背景 -->
+          <rect width="400" height="220" fill="url(#nightSky)"/>
+          <!-- 伯利恒之星光晕与光芒 -->
+          <rect width="400" height="220" fill="url(#starGlow)"/>
+          <polygon points="200,48 165,175 235,175" fill="#FFF3C8" opacity="0.14"/>
+          <g class="star-twinkle">
+            <path d="M200 18 L203 44 L228 48 L203 52 L200 78 L197 52 L172 48 L197 44 Z" fill="#FFF8DD"/>
+            <path d="M200 32 L201.5 46 L216 48 L201.5 50 L200 64 L198.5 50 L184 48 L198.5 46 Z" fill="#FFFFFF"/>
+          </g>
+          <!-- 零星小星光 -->
+          <circle cx="58" cy="40" r="1.4" fill="#FFF5D6" opacity="0.8"/>
+          <circle cx="110" cy="68" r="1.1" fill="#FFF5D6" opacity="0.65"/>
+          <circle cx="295" cy="36" r="1.5" fill="#FFF5D6" opacity="0.85"/>
+          <circle cx="342" cy="72" r="1.2" fill="#FFF5D6" opacity="0.7"/>
+          <circle cx="82" cy="108" r="1" fill="#FFF5D6" opacity="0.5"/>
+          <circle cx="318" cy="112" r="1.3" fill="#FFF5D6" opacity="0.6"/>
+          <!-- 远山轮廓 -->
+          <path d="M0 165 Q90 132 180 158 T400 148 L400 220 L0 220 Z" fill="#2A323B" opacity="0.75"/>
+          <path d="M0 182 Q120 152 240 176 T400 168 L400 220 L0 220 Z" fill="#4A3022"/>
+          <!-- 马槽木棚与暖光 -->
+          <rect width="400" height="220" fill="url(#mangerGlow)"/>
+          <!-- 左侧小烛光 -->
+          <g transform="translate(86, 152)">
+            <rect x="0" y="14" width="6" height="14" rx="1" fill="#F6E6C6"/>
+            <path d="M3 3 Q6 9 3 13 Q0 9 3 3Z" fill="#FFD166"/>
+          </g>
+          <!-- 右侧小烛光 -->
+          <g transform="translate(308, 154)">
+            <rect x="0" y="12" width="6" height="14" rx="1" fill="#F6E6C6"/>
+            <path d="M3 1 Q6 7 3 11 Q0 7 3 1Z" fill="#FFD166"/>
+          </g>
+          <!-- 木棚屋架 -->
+          <path d="M136 135 L200 96 L264 135" stroke="#2D1A10" stroke-width="6" stroke-linecap="round" fill="none"/>
+          <line x1="150" y1="128" x2="150" y2="188" stroke="#2D1A10" stroke-width="5"/>
+          <line x1="250" y1="128" x2="250" y2="188" stroke="#2D1A10" stroke-width="5"/>
+          <!-- 圣婴马槽剪影 -->
+          <g transform="translate(184, 162)">
+            <path d="M2 12 L30 12 L25 22 L7 22 Z" fill="#3A2114"/>
+            <path d="M8 22 L24 22 L28 28 M8 22 L4 28" stroke="#3A2114" stroke-width="2.5" stroke-linecap="round"/>
+            <ellipse cx="16" cy="11" rx="9" ry="4.5" fill="#F7E3B5"/>
+            <circle cx="11" cy="9" r="3.5" fill="#FFECC7"/>
+          </g>
+          <!-- 约瑟与马利亚温柔剪影 -->
+          <path d="M168 186 Q165 162 173 150 Q178 148 180 156 Q178 172 182 186 Z" fill="#2A170D"/>
+          <path d="M222 186 Q220 152 228 140 Q235 140 236 156 Q236 172 234 186 Z" fill="#2A170D"/>
+          <line x1="217" y1="142" x2="217" y2="186" stroke="#2A170D" stroke-width="2"/>
+          <!-- 底部暖色草坡 -->
+          <path d="M0 192 Q200 176 400 192 L400 220 L0 220 Z" fill="#683524"/>
+          <text x="200" y="210" text-anchor="middle" fill="#F2D7A4" font-size="9" letter-spacing="3" opacity="0.85">PEACE ON EARTH · 愿地上平安归与人</text>
+        </svg>
+      </section>
+
+      <!-- 暖心邀请语 -->
+      <section class="my-5 px-4 py-4 rounded-xl bg-parchment/80 border border-gold/35 text-center reveal">
+        <p class="text-[14px] leading-[1.95] text-ink">
+          今晚你不需要“确定”什么。<br />
+          无论最近是<span class="font-semibold text-wine mx-0.5">“忙、难、空”</span>，<br />
+          你带着你自己来，就够了。<br />
+          愿你在宝贵的平安中，迎接这个温暖的夜晚。
+        </p>
+      </section>
+
+      <!-- 实时倒计时 -->
+      <section class="my-5 reveal">
+        <p class="text-center text-xs tracking-[0.25em] text-gold font-semibold mb-2.5">距离平安夜聚会开始还有</p>
+        <div class="grid grid-cols-4 gap-2 text-center">
+          <div class="py-2.5 rounded-xl bg-wine text-cream shadow-sm">
+            <div id="cd-days" class="font-cinzel text-xl font-bold">00</div>
+            <div class="text-[10px] tracking-widest text-goldLight mt-0.5">天</div>
+          </div>
+          <div class="py-2.5 rounded-xl bg-wine text-cream shadow-sm">
+            <div id="cd-hours" class="font-cinzel text-xl font-bold">00</div>
+            <div class="text-[10px] tracking-widest text-goldLight mt-0.5">时</div>
+          </div>
+          <div class="py-2.5 rounded-xl bg-wine text-cream shadow-sm">
+            <div id="cd-mins" class="font-cinzel text-xl font-bold">00</div>
+            <div class="text-[10px] tracking-widest text-goldLight mt-0.5">分</div>
+          </div>
+          <div class="py-2.5 rounded-xl bg-wine text-cream shadow-sm">
+            <div id="cd-secs" class="font-cinzel text-xl font-bold">00</div>
+            <div class="text-[10px] tracking-widest text-goldLight mt-0.5">秒</div>
+          </div>
+        </div>
+        <p id="cd-status" class="hidden text-center text-xs text-wine font-medium mt-2">平安夜聚会正在进行中 / 已圆满举行，愿平安常伴！</p>
+      </section>
+
+      <!-- 时间与地点卡片 -->
+      <section class="my-5 space-y-3 reveal">
+        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-white/70 border border-gold/30">
+          <div class="w-9 h-9 rounded-full bg-wine/10 text-wine flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 7v5l3 2"></path>
+            </svg>
+          </div>
+          <div>
+            <p class="text-xs text-gold font-semibold tracking-wider">活动时间</p>
+            <p class="text-[15px] font-semibold text-ink mt-0.5">2026年12月24日（周四）</p>
+            <p class="text-sm text-wine font-bold">晚上 18:45</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-white/70 border border-gold/30">
+          <div class="w-9 h-9 rounded-full bg-pine/10 text-pine flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"></path>
+              <circle cx="12" cy="11" r="2"></circle>
+            </svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-xs text-gold font-semibold tracking-wider">活动地点</p>
+            <p class="text-[15px] font-semibold text-ink mt-0.5">宁波镇海基督教庄市堂</p>
+            <p class="text-xs text-ink/75 mt-0.5">陈倪路与逸夫路交叉口</p>
+            <div class="mt-2.5 flex flex-wrap gap-2">
+              <button id="copy-address-btn" type="button"
+                class="px-3 py-1.5 rounded-lg bg-wine text-cream text-xs tracking-wider shadow-sm hover:bg-wineDark active:scale-95 transition flex items-center gap-1">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                复制地址
+              </button>
+              <button id="nav-tip-btn" type="button"
+                class="px-3 py-1.5 rounded-lg bg-pine/10 text-pine border border-pine/25 text-xs tracking-wider hover:bg-pine/15 active:scale-95 transition">
+                导航提示
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 分享按钮与页脚 -->
+      <footer class="mt-6 pt-2 pb-3 text-center reveal">
+        <button id="share-btn" type="button"
+          class="w-full py-3 rounded-xl border border-gold bg-white/80 text-wine font-medium text-sm tracking-[0.15em] shadow-sm hover:bg-parchment active:scale-[0.98] transition flex items-center justify-center gap-2">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <line x1="8.6" y1="13.5" x2="15.4" y2="17.5"></line>
+            <line x1="15.4" y1="6.5" x2="8.6" y2="10.5"></line>
+          </svg>
+          分享给朋友或微信群
+        </button>
+        <p class="text-[11px] text-ink/50 mt-4 tracking-wider">宁波镇海基督教庄市堂 · 2026 平安夜敬邀</p>
+      </footer>
+
+    </div>
+  </main>
+
+  <!-- 轻提示 Toast -->
+  <div id="toast" class="px-5 py-2.5 rounded-full bg-ink/90 text-cream text-xs tracking-wider shadow-xl"></div>
+
+  <script>
+    (function () {
+      const ADDRESS_TEXT = '宁波镇海基督教庄市堂（陈倪路与逸夫路交叉口）';
+      const EVENT_TIMESTAMP = new Date('2026-12-24T18:45:00+08:00').getTime();
+
+      // Toast 提示函数（绝不使用 alert）
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
+      }
+
+      // 1. Canvas 星光 / 飘雪粒子特效
+      const canvas = document.getElementById('particle-canvas');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      function initParticles() {
+        const count = Math.min(55, Math.floor(window.innerWidth / 9));
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 2.2 + 0.8,
+          vy: Math.random() * 0.65 + 0.25,
+          vx: (Math.random() - 0.5) * 0.35,
+          alpha: Math.random() * 0.65 + 0.25,
+          isGold: Math.random() > 0.45,
+          twinklePhase: Math.random() * Math.PI * 2
+        }));
+      }
+      function animateParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const p of particles) {
+          p.y += p.vy;
+          p.x += p.vx;
+          p.twinklePhase += 0.03;
+          if (p.y > canvas.height + 6) { p.y = -6; p.x = Math.random() * canvas.width; }
+          if (p.x > canvas.width + 6) p.x = -6;
+          if (p.x < -6) p.x = canvas.width + 6;
+          const a = p.alpha * (0.7 + 0.3 * Math.sin(p.twinklePhase));
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.isGold
+            ? `rgba(222, 193, 141, ${a.toFixed(2)})`
+            : `rgba(255, 252, 245, ${(a * 0.85).toFixed(2)})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(animateParticles);
+      }
+      resizeCanvas();
+      initParticles();
+      window.addEventListener('resize', () => { resizeCanvas(); initParticles(); });
+
+      // 2. Web Audio API 合成《平安夜 Silent Night》轻柔八音盒/钢琴旋律
+      let audioCtx = null;
+      let isPlaying = false;
+      let melodyTimer = null;
+      let noteIndex = 0;
+
+      // Silent Night (F major / C major simplified warm music-box arrangement)
+      const melody = [
+        // G A G E | G A G E
+        { f: 392.00, d: 0.75 }, { f: 440.00, d: 0.25 }, { f: 392.00, d: 0.50 }, { f: 329.63, d: 1.50 },
+        { f: 392.00, d: 0.75 }, { f: 440.00, d: 0.25 }, { f: 392.00, d: 0.50 }, { f: 329.63, d: 1.50 },
+        // D5 D5 B | C5 C5 G
+        { f: 587.33, d: 1.00 }, { f: 587.33, d: 0.50 }, { f: 493.88, d: 1.50 },
+        { f: 523.25, d: 1.00 }, { f: 523.25, d: 0.50 }, { f: 392.00, d: 1.50 },
+        // A A C5 B A | G A G E
+        { f: 440.00, d: 1.00 }, { f: 440.00, d: 0.50 }, { f: 523.25, d: 0.75 }, { f: 493.88, d: 0.25 }, { f: 440.00, d: 0.50 },
+        { f: 392.00, d: 0.75 }, { f: 440.00, d: 0.25 }, { f: 392.00, d: 0.50 }, { f: 329.63, d: 1.50 },
+        // A A C5 B A | G A G E
+        { f: 440.00, d: 1.00 }, { f: 440.00, d: 0.50 }, { f: 523.25, d: 0.75 }, { f: 493.88, d: 0.25 }, { f: 440.00, d: 0.50 },
+        { f: 392.00, d: 0.75 }, { f: 440.00, d: 0.25 }, { f: 392.00, d: 0.50 }, { f: 329.63, d: 1.50 },
+        // D5 D5 F5 D5 B | C5 E5
+        { f: 587.33, d: 1.00 }, { f: 587.33, d: 0.50 }, { f: 698.46, d: 0.75 }, { f: 587.33, d: 0.25 }, { f: 493.88, d: 0.50 },
+        { f: 523.25, d: 1.50 }, { f: 659.25, d: 1.50 },
+        // C5 G E | G F D | C
+        { f: 523.25, d: 0.75 }, { f: 392.00, d: 0.25 }, { f: 329.63, d: 0.50 },
+        { f: 392.00, d: 0.75 }, { f: 349.23, d: 0.25 }, { f: 293.66, d: 0.50 },
+        { f: 261.63, d: 2.50 }
+      ];
+
+      function playMusicBoxNote(freq, durationSec) {
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const overtone = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        const overGain = audioCtx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        overtone.type = 'triangle';
+        overtone.frequency.setValueAtTime(freq * 2, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.11, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + durationSec * 1.45);
+
+        overGain.gain.setValueAtTime(0.0001, now);
+        overGain.gain.exponentialRampToValueAtTime(0.025, now + 0.02);
+        overGain.gain.exponentialRampToValueAtTime(0.0005, now + durationSec * 0.7);
+
+        osc.connect(gain);
+        overtone.connect(overGain);
+        overGain.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(now);
+        overtone.start(now);
+        osc.stop(now + durationSec * 1.55);
+        overtone.stop(now + durationSec * 1.55);
+      }
+
+      const musicBtn = document.getElementById('music-btn');
+      const musicIcon = document.getElementById('music-icon');
+      const musicSlash = document.getElementById('music-slash');
+
+      function updateMusicUI() {
+        if (isPlaying) {
+          musicIcon.classList.add('music-playing');
+          musicSlash.classList.add('hidden');
+        } else {
+          musicIcon.classList.remove('music-playing');
+          musicSlash.classList.remove('hidden');
+        }
+      }
+
+      function scheduleNextNote() {
+        if (!isPlaying) return;
+        const note = melody[noteIndex];
+        const beatSec = 0.62;
+        playMusicBoxNote(note.f, note.d * beatSec);
+        noteIndex = (noteIndex + 1) % melody.length;
+        melodyTimer = setTimeout(scheduleNextNote, note.d * beatSec * 1000);
+      }
+
+      function startMusic() {
+        try {
+          if (!audioCtx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new AC();
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          if (isPlaying) return;
+          isPlaying = true;
+          updateMusicUI();
+          scheduleNextNote();
+        } catch (err) {
+          console.error('音频初始化失败', err);
+        }
+      }
+
+      function stopMusic() {
+        isPlaying = false;
+        if (melodyTimer) clearTimeout(melodyTimer);
+        updateMusicUI();
+      }
+
+      musicBtn.addEventListener('click', () => {
+        if (isPlaying) stopMusic();
+        else startMusic();
+      });
+
+      // 3. 信封开启动画
+      const overlay = document.getElementById('envelope-overlay');
+      const envelopeTrigger = document.getElementById('envelope-trigger');
+      const openBtn = document.getElementById('open-btn');
+      let hasOpened = false;
+
+      function triggerReveal() {
+        const items = document.querySelectorAll('.reveal');
+        items.forEach((el, idx) => {
+          setTimeout(() => el.classList.add('visible'), idx * 140);
+        });
+      }
+
+      function openInvitation() {
+        if (hasOpened) return;
+        hasOpened = true;
+        overlay.classList.add('opening');
+        startMusic();
+        setTimeout(() => {
+          overlay.classList.add('opened');
+          triggerReveal();
+        }, 620);
+      }
+
+      envelopeTrigger.addEventListener('click', openInvitation);
+      openBtn.addEventListener('click', openInvitation);
+
+      // 4. 实时倒计时
+      const cdDays = document.getElementById('cd-days');
+      const cdHours = document.getElementById('cd-hours');
+      const cdMins = document.getElementById('cd-mins');
+      const cdSecs = document.getElementById('cd-secs');
+      const cdStatus = document.getElementById('cd-status');
+
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = EVENT_TIMESTAMP - now;
+        if (diff <= 0) {
+          cdDays.textContent = '00';
+          cdHours.textContent = '00';
+          cdMins.textContent = '00';
+          cdSecs.textContent = '00';
+          cdStatus.classList.remove('hidden');
+          return;
+        }
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+        cdDays.textContent = String(days).padStart(2, '0');
+        cdHours.textContent = String(hours).padStart(2, '0');
+        cdMins.textContent = String(mins).padStart(2, '0');
+        cdSecs.textContent = String(secs).padStart(2, '0');
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // 5. 一键复制地址 & 导航提示（使用兼容 iFrame 的 execCommand）
+      document.getElementById('copy-address-btn').addEventListener('click', () => {
+        const temp = document.createElement('textarea');
+        temp.value = ADDRESS_TEXT;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.focus();
+        temp.select();
+        try {
+          document.execCommand('copy');
+          showToast('地址已复制，可粘贴至地图导航');
+        } catch (e) {
+          showToast('复制失败，请长按地址手动复制');
+        }
+        document.body.removeChild(temp);
+      });
+
+      document.getElementById('nav-tip-btn').addEventListener('click', () => {
+        showToast('请打开高德/百度地图，搜索“镇海庄市堂”即可直达');
+      });
+
+      // 6. 分享提示按钮
+      document.getElementById('share-btn').addEventListener('click', () => {
+        showToast('点击右上角即可转发给朋友或微信群');
+      });
+
+      // 页面加载后启动粒子动画
+      window.onload = function () {
+        animateParticles();
+      };
+    })();
+  </script>
+</body>
+</html>
